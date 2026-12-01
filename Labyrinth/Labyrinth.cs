@@ -90,15 +90,32 @@ namespace Labyrinth
             }
             public Inventory Walk()
             {
-                if (!FacingTile.IsTraversable)
+                Tile tile = FacingTile;
+
+                if (!tile.IsTraversable)
                 {
                     throw new InvalidOperationException();
                 }
 
+                Inventory inventory = tile.Pass();
+                Inventory collectedInventory = new MyInventory();
+
+                if (tile is Room)
+                {
+                    
+                    if (inventory.HasItem)
+                    {
+                        collectedInventory.MoveItemFrom(tile.Pass());
+                    }
+                    
+                }
+                
+
                 X += Direction.DeltaX;
                 Y += Direction.DeltaY;
 
-                return new Inventory();
+
+                return collectedInventory;
             }
             public Crawler(Tile[,] tiles, (int, int) startPosition)
             {
