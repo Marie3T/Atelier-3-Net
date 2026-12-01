@@ -6,6 +6,9 @@ public class Explorer(ICrawler crawler, Random? random = null)
 {
     private readonly Random _random = random ?? Random.Shared;
 
+    public event EventHandler<CrawlingEventArgs>? PositionChanged;
+    public event EventHandler<CrawlingEventArgs>? DirectionChanged;
+    
     public void GetOut(int n)
     {
         for (int step = 0; step < n; step++)
