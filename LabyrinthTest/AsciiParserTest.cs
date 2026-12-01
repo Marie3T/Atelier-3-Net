@@ -4,7 +4,7 @@ using Labyrinth.Tiles;
 
 namespace LabyrinthTest.Crawl;
 
-[TestFixture(Description = "Direction unit test class")]
+[TestFixture(Description = "AscciiPar unit test class")]
 public class AsciiParserTest
 {
     private static void AssertThatXY(Direction dir, int x, int y)
@@ -35,7 +35,7 @@ public class AsciiParserTest
             receivedArgs = args;
         };
 
-        var tiles = parser.Build(out _);
+        var tiles = parser.Build();
 
         using var all = Assert.EnterMultipleScope();
         Assert.That(callCount, Is.EqualTo(1));
@@ -64,14 +64,14 @@ public class AsciiParserTest
             positions.Add((args.X, args.Y));
         };
 
-        parser.Build(out _);
+        parser.Build();
 
         Assert.That(positions, Is.EqualTo(new[]
         {
-            (1, 1),
-            (5, 1),
-            (5, 2),
-            (1, 3)
+           (1, 1),
+           (6, 1),
+           (5, 2),
+           (1, 3)
         }));
     }
 

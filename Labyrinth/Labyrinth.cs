@@ -16,7 +16,18 @@ namespace Labyrinth
         /// <exception cref="NotSupportedException">Thrown for multiple doors (resp. key locations) before key locations (resp. doors).</exception>
         public Labyrinth(IBuilder builder)
         {
-            _tiles = builder.Build(out _startPosition);
+            if (builder is AsciiParser parser)
+            {
+                parser.StartPositionFound += OnStartPositionFound;
+            }
+
+            _tiles = builder.Build();
+
+            if (builder is AsciiParser parserAfter)
+            {
+                parserAfter.StartPositionFound -= OnStartPositionFound;
+            }
+
             if (_tiles.GetLength(0) < 3 || _tiles.GetLength(1) < 3)
             {
                 throw new ArgumentException("Labyrinth must be at least 3x3");
@@ -25,6 +36,11 @@ namespace Labyrinth
             {
                 throw new ArgumentException("Labyrinth must have at least one starting position marked with x");
             }
+        }
+
+        private void OnStartPositionFound(object? sender, StartEventArgs e)
+        {
+            _startPosition = (e.X, e.Y);
         }
 
         /// <summary>
@@ -127,6 +143,8 @@ namespace Labyrinth
         }
 
         private readonly Tile[,] _tiles;
-        private (int, int) _startPosition;
+        private (int, int) _startPosition = IBuilder.InvalidPosition;
     }
+
+    
 }
